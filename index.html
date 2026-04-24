@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Full Stack Facebook Marketing Course by Al-Hakim Academy. Learn from zero to pro — ads, content, targeting, analytics & freelancing.">
+<title>Facebook Marketing Course — Al-Noor Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: #07030F;
+  color: #E8E2FF;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --purple-deep:   #07030F;
+  --purple-dark:   #120A2A;
+  --purple-mid:    #1E1040;
+  --purple-muted:  #2D1B69;
+  --purple-core:   #4A2FA0;
+  --purple-bright: #7C3AED;
+  --purple-light:  #A78BFA;
+  --purple-pale:   #C4B5FD;
+  --purple-ghost:  #EDE9FE;
+  --fb-blue:       #1877F2;
+  --fb-bright:     #4299FF;
+  --gold:          #F59E0B;
+  --gold-light:    #FCD34D;
+  --white:         #FFFFFF;
+  --text-muted:    rgba(232,226,255,0.55);
+  --border-glow:   rgba(124,58,237,0.3);
+  --border-subtle: rgba(232,226,255,0.08);
+}
+
+/* ===== CUSTOM CURSOR ===== */
+* { cursor: none !important; }
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--purple-light);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999; transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--purple-light);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9998; transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.6;
+}
+.cursor.hovering { width: 16px; height: 16px; background: var(--gold); }
+.cursor-ring.hovering { width: 52px; height: 52px; opacity: 0.3; }
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ===== ORBS / AMBIENT LIGHT ===== */
+.orb {
+  position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+  filter: blur(80px); opacity: 0.18;
+  animation: orb-drift 12s ease-in-out infinite alternate;
+}
+.orb-1 { width: 500px; height: 500px; background: var(--purple-bright); top: -150px; left: -100px; animation-delay: 0s; }
+.orb-2 { width: 400px; height: 400px; background: var(--fb-blue); bottom: 20%; right: -150px; animation-delay: -4s; }
+.orb-3 { width: 300px; height: 300px; background: var(--gold); bottom: -100px; left: 30%; animation-delay: -8s; }
+@keyframes orb-drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px, 40px) scale(1.1); } }
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 18px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(7,3,15,0.6);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: padding 0.3s;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--purple-light); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  color: var(--text-muted); font-size: 14px; font-weight: 400;
+  text-decoration: none; letter-spacing: 0.03em;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--purple-light);
+  transform: scaleX(0); transition: transform 0.25s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: var(--purple-bright); color: var(--white);
+  border: none; padding: 10px 22px; border-radius: 50px;
+  font-size: 13px; font-weight: 500; font-family: 'Outfit', sans-serif;
+  text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 20px rgba(124,58,237,0.35);
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(124,58,237,0.6); }
+@media(max-width:768px){
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 140px 24px 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Animated grid lines */
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(124,58,237,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.hero-inner { max-width: 860px; position: relative; }
+
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,58,237,0.15);
+  border: 1px solid rgba(124,58,237,0.4);
+  padding: 8px 20px; border-radius: 50px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--purple-pale);
+  margin-bottom: 36px;
+  animation: fadeUp 0.8s ease both;
+}
+.pill-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 10vw, 110px);
+  font-weight: 800; line-height: 0.92;
+  color: var(--white); margin-bottom: 8px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero h1 .line-2 {
+  background: linear-gradient(135deg, var(--purple-light), var(--fb-bright), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+.hero h1 .line-3 {
+  display: block; font-size: 65%; color: var(--text-muted);
+  -webkit-text-fill-color: unset;
+}
+
+.hero-sub {
+  font-size: 18px; color: var(--text-muted); line-height: 1.7;
+  max-width: 540px; margin: 28px auto 48px;
+  font-weight: 300;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+  margin-bottom: 48px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.stat { text-align: center; position: relative; }
+.stat::after {
+  content: ''; position: absolute; right: -24px; top: 10%; bottom: 10%;
+  width: 1px; background: var(--border-subtle);
+}
+.stat:last-child::after { display: none; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 700; color: var(--gold-light);
+  display: block; line-height: 1;
+}
+.stat-label { font-size: 12px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
+
+.hero-ctas {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.btn-hero-primary {
+  background: linear-gradient(135deg, var(--fb-blue), #3B82F6);
+  color: var(--white); border: none; padding: 16px 36px; border-radius: 50px;
+  font-size: 15px; font-weight: 600; font-family: 'Outfit', sans-serif;
+  text-decoration: none; transition: all 0.3s;
+  box-shadow: 0 4px 30px rgba(24,119,242,0.4);
+  display: inline-block;
+}
+.btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(24,119,242,0.6); }
+.btn-hero-secondary {
+  background: transparent; color: var(--white);
+  border: 1px solid rgba(232,226,255,0.2); padding: 16px 36px; border-radius: 50px;
+  font-size: 15px; font-weight: 400; font-family: 'Outfit', sans-serif;
+  text-decoration: none; transition: all 0.3s;
+  display: inline-block;
+  backdrop-filter: blur(10px);
+}
+.btn-hero-secondary:hover { border-color: var(--purple-light); color: var(--purple-pale); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-muted); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  animation: fadeUp 1s 0.6s ease both;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--purple-light), transparent);
+  animation: scroll-drop 2s infinite;
+}
+@keyframes scroll-drop { 0%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1} 100%{opacity:0;transform:scaleY(1);transform-origin:bottom} }
+
+/* ===== FACEBOOK MARQUEE STRIP ===== */
+.marquee-strip {
+  position: relative; z-index: 1;
+  background: var(--fb-blue); overflow: hidden;
+  padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.1);
+}
+.marquee-inner {
+  display: flex; gap: 0;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 32px;
+  color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 500;
+  white-space: nowrap; letter-spacing: 0.04em;
+}
+.marquee-sep { color: rgba(255,255,255,0.3); }
+@keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ===== SECTIONS COMMON ===== */
+section { position: relative; z-index: 1; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--purple-light);
+  margin-bottom: 20px;
+}
+.section-label::before {
+  content: ''; width: 20px; height: 1px; background: var(--purple-light);
+}
+h2.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 60px); font-weight: 700;
+  color: var(--white); line-height: 1.1; margin-bottom: 18px;
+}
+h2.section-title span {
+  background: linear-gradient(135deg, var(--purple-light), var(--purple-pale));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.section-desc { font-size: 16px; color: var(--text-muted); line-height: 1.8; max-width: 560px; font-weight: 300; }
+
+/* ===== MODULES SECTION ===== */
+#modules { padding: 120px 0; }
+
+.filter-row {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin: 52px 0 40px;
+}
+.filter-btn {
+  padding: 8px 20px; border-radius: 50px;
+  border: 1px solid var(--border-subtle);
+  background: transparent; color: var(--text-muted);
+  font-size: 13px; font-weight: 400;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.25s;
+}
+.filter-btn:hover { border-color: var(--purple-light); color: var(--purple-pale); }
+.filter-btn.active {
+  background: var(--purple-bright); color: var(--white);
+  border-color: var(--purple-bright);
+  box-shadow: 0 0 20px rgba(124,58,237,0.4);
+}
+
+.modules-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.module-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px; padding: 32px 28px;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden;
+}
+.module-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.08), transparent);
+  opacity: 0; transition: opacity 0.35s;
+}
+.module-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; border-radius: 20px 20px 0 0;
+  background: linear-gradient(90deg, var(--purple-bright), var(--fb-blue));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.module-card:hover { transform: translateY(-6px); border-color: rgba(124,58,237,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.module-card:hover::before { opacity: 1; }
+.module-card:hover::after { transform: scaleX(1); }
+
+.module-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+.module-icon-wrap {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.ic-fb   { background: rgba(24,119,242,0.15); border: 1px solid rgba(24,119,242,0.25); }
+.ic-ads  { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.22); }
+.ic-cont { background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.25); }
+.ic-ana  { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.22); }
+.ic-biz  { background: rgba(239,68,68,0.12);  border: 1px solid rgba(239,68,68,0.22); }
+.ic-earn { background: rgba(252,211,77,0.12); border: 1px solid rgba(252,211,77,0.22); }
+
+.module-num {
+  font-size: 11px; color: var(--text-muted);
+  font-weight: 500; letter-spacing: 0.08em;
+  background: var(--border-subtle); padding: 4px 10px; border-radius: 20px;
+}
+.module-title {
+  font-size: 17px; font-weight: 600; color: var(--white);
+  margin-bottom: 10px; line-height: 1.35;
+}
+.module-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 22px; font-weight: 300; }
+
+.topic-list { list-style: none; }
+.topic-list li {
+  font-size: 13px; color: rgba(232,226,255,0.75);
+  padding: 7px 0; border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center; gap: 10px; line-height: 1.4;
+}
+.topic-list li:last-child { border-bottom: none; }
+.topic-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--purple-light); flex-shrink: 0;
+}
+
+.expand-btn {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--purple-light); font-size: 13px; font-weight: 500;
+  background: none; border: none; font-family: 'Outfit', sans-serif;
+  margin-top: 20px; padding: 0; transition: color 0.2s;
+}
+.expand-btn:hover { color: var(--white); }
+.expand-arrow { transition: transform 0.3s; display: inline-block; }
+.expand-btn.open .expand-arrow { transform: rotate(180deg); }
+
+.expanded-content {
+  display: none; margin-top: 20px;
+  border-top: 1px solid var(--border-subtle); padding-top: 20px;
+}
+.expanded-content.show { display: block; animation: fadeUp 0.4s ease; }
+.full-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.full-topic-item {
+  font-size: 12px; color: var(--text-muted); line-height: 1.5;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.full-topic-item::before { content: '✓'; color: var(--purple-bright); font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+
+/* ===== ROADMAP ===== */
+#roadmap { padding: 100px 0; background: rgba(124,58,237,0.04); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+
+.weeks-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-top: 52px; position: relative;
+}
+.weeks-row::before {
+  content: ''; position: absolute; top: 32px; left: 10%; right: 10%;
+  height: 1px; background: linear-gradient(90deg, transparent, var(--purple-bright), transparent);
+}
+.week-card {
+  text-align: center; padding: 28px 16px;
+  border-radius: 16px; transition: all 0.3s;
+  position: relative; z-index: 1;
+}
+.week-card:hover { background: rgba(124,58,237,0.08); }
+.week-circle {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; font-size: 20px;
+  background: var(--purple-dark); border: 2px solid var(--border-subtle);
+  transition: all 0.3s; position: relative;
+}
+.week-card.done .week-circle { background: rgba(24,119,242,0.2); border-color: var(--fb-blue); box-shadow: 0 0 20px rgba(24,119,242,0.2); }
+.week-card.current .week-circle { background: rgba(124,58,237,0.25); border-color: var(--purple-bright); box-shadow: 0 0 24px rgba(124,58,237,0.35); animation: current-pulse 2.5s infinite; }
+@keyframes current-pulse { 0%,100%{box-shadow:0 0 20px rgba(124,58,237,0.3)} 50%{box-shadow:0 0 40px rgba(124,58,237,0.6)} }
+.week-num-label { font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.week-title { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+.week-mod { font-size: 12px; color: var(--text-muted); }
+@media(max-width:700px){ .weeks-row { grid-template-columns: 1fr 1fr; } }
+
+/* ===== OUTCOMES ===== */
+#outcomes { padding: 120px 0; }
+.outcomes-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px; margin-top: 56px;
+}
+.outcome-card {
+  background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle);
+  border-radius: 20px; padding: 36px 28px; text-align: center;
+  transition: all 0.35s;
+  position: relative; overflow: hidden;
+}
+.outcome-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.outcome-card:hover { transform: translateY(-6px); border-color: rgba(245,158,11,0.2); }
+.outcome-card:hover::before { transform: scaleX(1); }
+.outcome-icon { font-size: 36px; margin-bottom: 18px; display: block; }
+.outcome-title { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+.outcome-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; font-weight: 300; }
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  padding: 100px 24px; text-align: center;
+  position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at center, rgba(124,58,237,0.12) 0%, transparent 70%);
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.cta-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 6vw, 64px); font-weight: 800;
+  color: var(--white); line-height: 1.05; margin-bottom: 20px;
+}
+.cta-title span { color: var(--purple-pale); }
+.cta-desc { font-size: 16px; color: var(--text-muted); margin-bottom: 40px; line-height: 1.7; font-weight: 300; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-cta-main {
+  background: var(--purple-bright); color: var(--white);
+  border: none; padding: 16px 40px; border-radius: 50px;
+  font-size: 15px; font-weight: 600; font-family: 'Outfit', sans-serif;
+  text-decoration: none; transition: all 0.3s;
+  box-shadow: 0 0 30px rgba(124,58,237,0.4);
+  display: inline-block;
+}
+.btn-cta-main:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(124,58,237,0.7); }
+.btn-cta-fb {
+  background: var(--fb-blue); color: var(--white);
+  border: none; padding: 16px 40px; border-radius: 50px;
+  font-size: 15px; font-weight: 600; font-family: 'Outfit', sans-serif;
+  text-decoration: none; transition: all 0.3s;
+  box-shadow: 0 0 30px rgba(24,119,242,0.3);
+  display: inline-block;
+}
+.btn-cta-fb:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(24,119,242,0.55); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--purple-deep); border-top: 1px solid var(--border-subtle);
+  padding: 40px 32px; text-align: center;
+  position: relative; z-index: 1;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--white); margin-bottom: 10px;
+}
+.footer-logo span { color: var(--purple-light); }
+.footer-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+.footer-powered {
+  font-size: 12px; color: rgba(232,226,255,0.3);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.footer-powered strong { color: var(--purple-pale); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--purple-deep); }
+::-webkit-scrollbar-thumb { background: var(--purple-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--purple-bright); }
+</style>
+</head>
+<body>
+
+<!-- CURSORS -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- AMBIENT ORBS -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Al-<span>Noor</span> Academy</div>
+  <div class="nav-links">
+    <a href="#modules">Modules</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#outcomes">Outcomes</a>
+  </div>
+  <a href="#enroll" class="nav-cta">Enroll Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-pill"><div class="pill-dot"></div> Now Enrolling · Batch 2026</div>
+    <h1>
+      Master
+      <span class="line-2">Facebook</span>
+      <span class="line-3">Marketing</span>
+    </h1>
+    <p class="hero-sub">A complete, professional-grade course that takes you from absolute beginner to earning real income with Facebook — ads, content, targeting, analytics & freelancing.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Modules</span></div>
+      <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Lessons</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Practical</span></div>
+      <div class="stat"><span class="stat-num">Certificate.</span><span class="stat-label">Awarded</span></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#modules" class="btn-hero-primary">Explore Curriculum</a>
+      <a href="#outcomes" class="btn-hero-secondary">What You'll Achieve</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner">
+    <div class="marquee-item">📘 Facebook Ads Manager <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">🎯 Audience Targeting <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">📊 Analytics & Insights <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">💰 Lead Generation <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">🛒 Facebook Shop <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">✍️ Content Strategy <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">🚀 Freelancing & Earning <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">📘 Facebook Ads Manager <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">🎯 Audience Targeting <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">📊 Analytics & Insights <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">💰 Lead Generation <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">🛒 Facebook Shop <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">✍️ Content Strategy <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">🚀 Freelancing & Earning <span class="marquee-sep">·</span></div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Course Curriculum</div>
+      <h2 class="section-title">8 Power Modules —<br><span>Zero Fluff, All Skills</span></h2>
+      <p class="section-desc">Every module is built around real Facebook tools and real-world tasks. You learn by doing — not just watching.</p>
+    </div>
+
+    <div class="filter-row reveal">
+      <button class="filter-btn active" onclick="filterCards('all',this)">All Modules</button>
+      <button class="filter-btn" onclick="filterCards('core',this)">Core Skills</button>
+      <button class="filter-btn" onclick="filterCards('ads',this)">Ads & Campaigns</button>
+      <button class="filter-btn" onclick="filterCards('advanced',this)">Advanced</button>
+    </div>
+
+    <div class="modules-grid" id="modulesGrid">
+
+      <!-- M1 -->
+      <div class="module-card reveal" data-cat="core">
+        <div class="module-header">
+          <div class="module-icon-wrap ic-fb">📘</div>
+          <span class="module-num">01</span>
+        </div>
+        <div class="module-title">Facebook Page Setup & Optimization</div>
+        <div class="module-desc">Build a powerful professional Facebook presence from scratch — done right from day one.</div>
+        <ul class="topic-list">
+          <li><div class="topic-dot"></div>Page creation & category selection</li>
+          <li><div class="topic-dot"></div>Bio, branding & CTA button setup</li>
+          <li><div class="topic-dot"></div>Admin roles & page management</li>
+          <li><div class="topic-dot"></div>Mobile optimization best practices</li>
+        </ul>
+        <button class="expand-btn" onclick="toggleExpand(this,'ex1')">Full breakdown <span class="expand-arrow">↓</span></button>
+        <div class="expanded-content" id="ex1">
+          <div class="full-topics">
+            <div class="full-topic-item">Business vs personal page</div>
+            <div class="full-topic-item">Choosing the right page category</div>
+            <div class="full-topic-item">Optimized page description</div>
+            <div class="full-topic-item">Contact info & location setup</div>
+            <div class="full-topic-item">CTA button (Book, Shop, Contact)</div>
+            <div class="full-topic-item">Cover photo & profile branding</div>
+            <div class="full-topic-item">Page roles (admin, editor, mod)</div>
+            <div class="full-topic-item">Website linking & verification</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M2 -->
+      <div class="module-card reveal" data-cat="core">
+        <div class="module-header">
+          <div class="module-icon-wrap ic-cont">✍️</div>
+          <span class="module-num">02</span>
+        </div>
+        <div class="module-title">Content Creation & Viral Strategy</div>
+        <div class="module-desc">Create posts that get real engagement, organic reach, and loyal followers consistently.</div>
+        <ul class="topic-list">
+          <li><div class="topic-dot"></div>Content types that perform in 2025</li>
+          <li><div class="topic-dot"></div>Scroll-stopping copywriting</li>
+          <li><div class="topic-dot"></div>Reels & video content strategy</li>
+          <li><div class="topic-dot"></div>30-day content calendar building</li>
+        </ul>
+        <button class="expand-btn" onclick="toggleExpand(this,'ex2')">Full breakdown <span class="expand-arrow">↓</span></button>
+        <div class="expanded-content" id="ex2">
+          <div class="full-topics">
+            <div class="full-topic-item">7 content types on Facebook</div>
+            <div class="full-topic-item">What gets organic reach in 2026</div>
+            <div class="full-topic-item">Caption writing frameworks</div>
+            <div class="full-topic-item">Hashtag strategy that works</div>
+            <div class="full-topic-item">Creating Reels for growth</div>
+            <div class="full-topic-item">Content repurposing system</div>
+            <div class="full-topic-item">30-day content calendar</div>
+            <div class="full-topic-item">Tools: Canva, CapCut for FB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M3 -->
+      <div class="module-card reveal" data-cat="ads">
+        <div class="module-header">
+          <div class="module-icon-wrap ic-ads">🎯</div>
+          <span class="module-num">03</span>
+        </div>
+        <div class="module-title">Ads Manager — Complete Walkthrough</div>
+        <div class="module-desc">Navigate Meta Ads Manager like a pro and launch your first real campaign with confidence.</div>
+        <ul class="topic-list">
+          <li><div class="topic-dot"></div>Ads Manager setup & interface</li>
+          <li><div class="topic-dot"></div>Campaign → Ad set → Ad structure</li>
+          <li><div class="topic-dot"></div>Budget & bidding strategies</li>
+          <li><div class="topic-dot"></div>Ad placements & preview</li>
+        </ul>
+        <button class="expand-btn" onclick="toggleExpand(this,'ex3')">Full breakdown <span class="expand-arrow">↓</span></button>
+        <div class="expanded-content" id="ex3">
+          <div class="full-topics">
+            <div class="full-topic-item">First ad account creation</div>
+            <div class="full-topic-item">Campaign objective selection</div>
+            <div class="full-topic-item">Ad set: audience + placement + budget</div>
+            <div class="full-topic-item">High-converting ad copy writing</div>
+            <div class="full-topic-item">Image vs video vs carousel</div>
+            <div class="full-topic-item">Daily vs lifetime budget</div>
+            <div class="full-topic-item">Ad review & Meta policies</div>
+            <div class="full-topic-item">Launching & monitoring live ads</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M4 -->
+      <div class="module-card reveal" data-cat="ads">
+        <div class="module-header">
+          <div class="module-icon-wrap ic-ana">👥</div>
+          <span class="module-num">04</span>
+        </div>
+        <div class="module-title">Audience Targeting & Lookalikes</div>
+        <div class="module-desc">Reach exactly the right people every time — with laser precision targeting strategies.</div>
+        <ul class="topic-list">
+          <li><div class="topic-dot"></div>Core demographics & interests</li>
+          <li><div class="topic-dot"></div>Custom audiences from lists</li>
+          <li><div class="topic-dot"></div>Lookalike audience building</li>
+          <li><div class="topic-dot"></div>Retargeting warm audiences</div></li>
+        </ul>
+        <button class="expand-btn" onclick="toggleExpand(this,'ex4')">Full breakdown <span class="expand-arrow">↓</span></button>
+        <div class="expanded-content" id="ex4">
+          <div class="full-topics">
+            <div class="full-topic-item">Demographics, interests, behaviors</div>
+            <div class="full-topic-item">Detailed targeting expansion</div>
+            <div class="full-topic-item">Custom audience from customer list</div>
+            <div class="full-topic-item">Website visitor audience</div>
+            <div class="full-topic-item">Video viewer custom audience</div>
+            <div class="full-topic-item">1%, 2%, 5% lookalike audiences</div>
+            <div class="full-topic-item">Stacking for small budgets</div>
+            <div class="full-topic-item">Retargeting warm vs cold</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M5 -->
+      <div class="module-card reveal" data-cat="ads">
+        <div class="module-header">
+          <div class="module-icon-wrap ic-biz">💰</div>
+          <span class="module-num">05</span>
+        </div>
+        <div class="module-title">Lead Generation & Conversion Ads</div>
+        <div class="module-desc">Run campaigns that produce real leads, customers, and measurable sales results.</div>
+        <ul class="topic-list">
+          <li><div class="topic-dot"></div>Instant lead form ads</li>
+          <li><div class="topic-dot"></div>Facebook Pixel installation</li>
+          <li><div class="topic-dot"></div>Conversion tracking setup</li>
+          <li><div class="topic-dot"></div>A/B testing campaigns</li>
+        </ul>
+        <button class="expand-btn" onclick="toggleExpand(this,'ex5')">Full breakdown <span class="expand-arrow">↓</span></button>
+        <div class="expanded-content" id="ex5">
+          <div class="full-topics">
+            <div class="full-topic-item">Pixel installation (correct way)</div>
+            <div class="full-topic-item">Standard vs custom events</div>
+            <div class="full-topic-item">Instant lead form setup</div>
+            <div class="full-topic-item">CRM / email integration</div>
+            <div class="full-topic-item">Conversion vs traffic campaigns</div>
+            <div class="full-topic-item">Dynamic ads for catalogs</div>
+            <div class="full-topic-item">A/B split testing ads & audiences</div>
+            <div class="full-topic-item">Reducing cost per lead (CPL)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M6 -->
+      <div class="module-card reveal" data-cat="advanced">
+        <div class="module-header">
+          <div class="module-icon-wrap ic-cont">📊</div>
+          <span class="module-num">06</span>
+        </div>
+        <div class="module-title">Analytics, Insights & Optimization</div>
+        <div class="module-desc">Read your data like a senior marketer and optimize campaigns for maximum ROI.</div>
+        <ul class="topic-list">
+          <li><div class="topic-dot"></div>Page Insights deep dive</li>
+          <li><div class="topic-dot"></div>CTR, CPM, CPC, ROAS explained</li>
+          <li><div class="topic-dot"></div>Scaling winning campaigns</li>
+          <li><div class="topic-dot"></div>Client-ready reporting</li>
+        </ul>
+        <button class="expand-btn" onclick="toggleExpand(this,'ex6')">Full breakdown <span class="expand-arrow">↓</span></button>
+        <div class="expanded-content" id="ex6">
+          <div class="full-topics">
+            <div class="full-topic-item">Reach vs impressions</div>
+            <div class="full-topic-item">Engagement rate benchmarks</div>
+            <div class="full-topic-item">Ads Manager columns mastery</div>
+            <div class="full-topic-item">CTR, CPM, CPC, ROAS</div>
+            <div class="full-topic-item">Identifying winning ad sets</div>
+            <div class="full-topic-item">Horizontal vs vertical scaling</div>
+            <div class="full-topic-item">Client-ready reports</div>
+            <div class="full-topic-item">Data export & presentation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M7 -->
+      <div class="module-card reveal" data-cat="advanced">
+        <div class="module-header">
+          <div class="module-icon-wrap ic-fb">💼</div>
+          <span class="module-num">07</span>
+        </div>
+        <div class="module-title">Business Manager & Facebook Commerce</div>
+        <div class="module-desc">Manage multiple pages, ad accounts, and client businesses like a true agency.</div>
+        <ul class="topic-list">
+          <li><div class="topic-dot"></div>Meta Business Suite setup</li>
+          <li><div class="topic-dot"></div>Facebook Shop & catalog</li>
+          <li><div class="topic-dot"></div>Multi-account management</div></li>
+          <li><div class="topic-dot"></div>Client access & billing</li>
+        </ul>
+        <button class="expand-btn" onclick="toggleExpand(this,'ex7')">Full breakdown <span class="expand-arrow">↓</span></button>
+        <div class="expanded-content" id="ex7">
+          <div class="full-topics">
+            <div class="full-topic-item">Meta Business Suite setup</div>
+            <div class="full-topic-item">Linking Instagram to Facebook</div>
+            <div class="full-topic-item">Product catalog creation</div>
+            <div class="full-topic-item">Facebook Shop & checkout</div>
+            <div class="full-topic-item">Multiple ad account management</div>
+            <div class="full-topic-item">Safe client access management</div>
+            <div class="full-topic-item">Billing setup & payment methods</div>
+            <div class="full-topic-item">Agency account management</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M8 -->
+      <div class="module-card reveal" data-cat="advanced">
+        <div class="module-header">
+          <div class="module-icon-wrap ic-earn">🚀</div>
+          <span class="module-num">08</span>
+        </div>
+        <div class="module-title">Freelancing & Earning with Facebook</div>
+        <div class="module-desc">Turn your new skill into real income — from Fiverr gigs to landing local business clients.</div>
+        <ul class="topic-list">
+          <li><div class="topic-dot"></div>Portfolio & case study building</li>
+          <li><div class="topic-dot"></div>Fiverr & Upwork profile setup</li>
+          <li><div class="topic-dot"></div>Pricing your services</li>
+          <li><div class="topic-dot"></div>Client closing & contracts</li>
+        </ul>
+        <button class="expand-btn" onclick="toggleExpand(this,'ex8')">Full breakdown <span class="expand-arrow">↓</span></button>
+        <div class="expanded-content" id="ex8">
+          <div class="full-topics">
+            <div class="full-topic-item">Building your case study portfolio</div>
+            <div class="full-topic-item">Setting freelance rates</div>
+            <div class="full-topic-item">Winning Fiverr gig creation</div>
+            <div class="full-topic-item">Upwork proposal writing</div>
+            <div class="full-topic-item">Finding local business clients</div>
+            <div class="full-topic-item">Service contract basics</div>
+            <div class="full-topic-item">Client retention strategies</div>
+            <div class="full-topic-item">Scaling to an agency model</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Learning Journey</div>
+      <h2 class="section-title">8-Week <span>Roadmap</span></h2>
+      <p class="section-desc">A structured week-by-week plan that builds your skills progressively — from page setup to professional freelancer.</p>
+    </div>
+    <div class="weeks-row reveal">
+      <div class="week-card done"><div class="week-circle">✅</div><div class="week-num-label">Week 1</div><div class="week-title">Page Setup</div><div class="week-mod">Module 01</div></div>
+      <div class="week-card done"><div class="week-circle">✅</div><div class="week-num-label">Week 2</div><div class="week-title">Content Strategy</div><div class="week-mod">Module 02</div></div>
+      <div class="week-card current"><div class="week-circle">▶</div><div class="week-num-label">Week 3</div><div class="week-title">Ads Manager</div><div class="week-mod">Module 03</div></div>
+      <div class="week-card"><div class="week-circle">○</div><div class="week-num-label">Week 4</div><div class="week-title">Targeting</div><div class="week-mod">Module 04</div></div>
+      <div class="week-card"><div class="week-circle">○</div><div class="week-num-label">Week 5</div><div class="week-title">Lead Gen</div><div class="week-mod">Module 05</div></div>
+      <div class="week-card"><div class="week-circle">○</div><div class="week-num-label">Week 6</div><div class="week-title">Analytics</div><div class="week-mod">Module 06</div></div>
+      <div class="week-card"><div class="week-circle">○</div><div class="week-num-label">Week 7</div><div class="week-title">Business Mgr</div><div class="week-mod">Module 07</div></div>
+      <div class="week-card"><div class="week-circle">○</div><div class="week-num-label">Week 8</div><div class="week-title">Freelancing</div><div class="week-mod">Module 08</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What You'll Achieve</div>
+      <h2 class="section-title">Real Skills.<br><span>Real Results.</span></h2>
+      <p class="section-desc">By the end of this course you'll have the tools, portfolio, and confidence to start earning immediately.</p>
+    </div>
+    <div class="outcomes-grid">
+      <div class="outcome-card reveal">
+        <span class="outcome-icon">🏆</span>
+        <div class="outcome-title">Professional Certificate</div>
+        <div class="outcome-desc">Earn a verified completion certificate from Al-Noor Academy to boost your credibility.</div>
+      </div>
+      <div class="outcome-card reveal">
+        <span class="outcome-icon">💰</span>
+        <div class="outcome-title">Earn Online</div>
+        <div class="outcome-desc">Start freelancing on Fiverr, Upwork, or work directly with local businesses from day one.</div>
+      </div>
+      <div class="outcome-card reveal">
+        <span class="outcome-icon">📈</span>
+        <div class="outcome-title">Run Real Campaigns</div>
+        <div class="outcome-desc">Launch and manage Facebook ad campaigns professionally for any business or product.</div>
+      </div>
+      <div class="outcome-card reveal">
+        <span class="outcome-icon">🌐</span>
+        <div class="outcome-title">Grow Any Business</div>
+        <div class="outcome-desc">Apply your Facebook marketing skills to grow your own or a client's business effectively.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="enroll">
+  <div class="cta-inner reveal">
+    <div class="section-label" style="justify-content:center">Enroll Today</div>
+    <div class="cta-title">Ready to Start<br><span>Your Journey?</span></div>
+    <p class="cta-desc">Join Al-Noor Academy's Facebook Marketing Course. Gain real skills, earn a certificate, and start earning — all in 8 weeks.</p>
+    <div class="cta-btns">
+      <a href="mailto:mrurban575@gmail.com" class="btn-cta-main">Apply Now</a>
+      <a href="https://wa.me/+923109042049" class="btn-cta-fb">WhatsApp Us</a>
+       <p class="cta-desc">"Joining Al-Hakim Academy in Hakimabad, Nowshera, was a game-changer! I gained highly valuable, in-demand skills in Web Development and Facebook Marketing that truly prepared me for the modern digital world. You Can Join him for Emerging Technology Skills too." </p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Al-<span>Noor</span> Academy</div>
+  <div class="footer-tagline">Facebook Marketing Course · Full Stack Digital Skills</div>
+  <div class="footer-powered">Powered by <strong>Ms.Noorain</strong> · All Rights Reserved 2026</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+document.querySelectorAll('a,button,.module-card,.week-card,.outcome-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ cursor.classList.add('hovering'); ring.classList.add('hovering'); });
+  el.addEventListener('mouseleave',()=>{ cursor.classList.remove('hovering'); ring.classList.remove('hovering'); });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*60); } });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Filter
+function filterCards(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.module-card').forEach(card=>{
+    card.style.display = (cat==='all'||card.dataset.cat===cat)?'':'none';
+  });
+  document.querySelectorAll('.expanded-content').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.expand-btn').forEach(b=>b.classList.remove('open'));
+}
+
+// Expand
+function toggleExpand(btn, id){
+  const el=document.getElementById(id);
+  const isOpen=el.classList.contains('show');
+  document.querySelectorAll('.expanded-content').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.expand-btn').forEach(b=>b.classList.remove('open'));
+  if(!isOpen){ el.classList.add('show'); btn.classList.add('open'); }
+}
+
+// Nav shrink on scroll
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.padding = window.scrollY>60?'12px 48px':'18px 48px';
+});
+</script>
+</body>
+</html>
